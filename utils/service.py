@@ -140,3 +140,36 @@ class DevTrack:
             t for t in self.tasks
             if t["project_id"] == project["id"]
         ]
+
+    def update_project(self, title, description=None, due_date=None):
+        """Update a project's description or due date."""
+        project = self.find_project(title)
+
+        if not project:
+            raise ValueError("Project not found.")
+
+        if description is not None:
+            project["description"] = description
+
+        if due_date is not None:
+            project["due_date"] = due_date
+
+        self.save()
+
+    def update_task(self, title, new_title=None, status=None):
+        """Update task information."""
+        task = self.find_task(title)
+
+        if not task:
+            raise ValueError("Task not found.")
+
+        if new_title:
+            task["title"] = new_title
+
+        if status:
+            if status not in ("pending", "completed"):
+                raise ValueError("Invalid task status.")
+
+            task["status"] = status
+
+        self.save()

@@ -108,6 +108,16 @@ def main():
     contributor.add_argument("--task", required=True)
     contributor.add_argument("--user", required=True)
 
+    update_project = commands.add_parser("update-project")
+    update_project.add_argument("--title", required=True)
+    update_project.add_argument("--description")
+    update_project.add_argument("--due-date")
+
+    update_task = commands.add_parser("update-task")
+    update_task.add_argument("--task", required=True)
+    update_task.add_argument("--title")
+    update_task.add_argument("--status", choices=["pending", "completed"])
+
     args = parser.parse_args()
 
     try:
@@ -151,6 +161,22 @@ def main():
         elif args.command == "add-contributor":
             app.add_contributor(args.task, args.user)
             console.print("[green]Contributor added![/green]")
+
+        elif args.command == "update-project":
+            app.update_project(
+                args.title,
+                args.description,
+                args.due_date
+            )
+            console.print("[green]Project updated![/green]")
+
+        elif args.command == "update-task":
+            app.update_task(
+                args.task,
+                args.title,
+                args.status
+            )
+            console.print("[green]Task updated![/green]")
 
     except (ValueError, OSError) as error:
         console.print(f"[red]Error: {error}[/red]")

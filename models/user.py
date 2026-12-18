@@ -8,9 +8,16 @@ class User(Person):
         self.id = str(uuid4())
         self.projects = []
 
-    def add_projects(self,project):
+    @property
+    def project(self):
+        return self.projects
+
+    def add_project(self, project):
         if project.id not in self.projects:
             self.projects.append(project.id)
+
+    def add_projects(self, project):
+        self.add_project(project)
 
     def remove_project(self,project_id):
         if project_id in self.projects:

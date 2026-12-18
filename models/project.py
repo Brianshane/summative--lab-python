@@ -1,7 +1,7 @@
 from uuid import uuid4
 
 class Project:
-    def __inti__(self,title,description,due_date,owner_id):
+    def __init__(self,title,description,due_date,owner_id):
         self.id = str(uuid4())
         self.title = title
         self.description = description 
