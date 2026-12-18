@@ -20,5 +20,5 @@ def load_data(filename):
     except FileNotFoundError:
         return []
 
-    except.json.JSONDecodeError:
+    except json.JSONDecodeError:
         raise ValueError(f"{filename}contains invalid json data")
