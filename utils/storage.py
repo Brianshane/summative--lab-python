@@ -1,24 +1,30 @@
-import json 
+import json
 from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent/"data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-def save_data(filename,data):
-    DATA_DIR.mkdir(parents = True,exist_ok = True)
-
-    file_path = DATA_DIR/filename
-
-    with file_path.open("w",encoding = "utf-8") as file:
-        json.dump(data,indent=4)
 
 def load_data(filename):
-    file_path = DATA_DIR /filename
+    """Load records from a JSON file."""
+    DATA_DIR.mkdir(exist_ok=True)
 
-    try:
-        with file_path.open("r",encoding = "utf-8") as file:
-            return json.load(file)
-    except FileNotFoundError:
+    path = DATA_DIR / filename
+
+    if not path.exists():
         return []
 
-    except json.JSONDecodeError:
-        raise ValueError(f"{filename}contains invalid json data")
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid JSON in {filename}") from error
+
+
+def save_data(filename, data):
+    """Save records to a JSON file."""
+    DATA_DIR.mkdir(exist_ok=True)
+
+    path = DATA_DIR / filename
+
+    with path.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
